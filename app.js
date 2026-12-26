@@ -154,6 +154,7 @@
   }
 
   function layoutRing() {
+    if (!languages.length) return;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const isNarrow = vw < 700;

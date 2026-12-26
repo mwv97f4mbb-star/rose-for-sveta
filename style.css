@@ -68,6 +68,15 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: 3;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.6s ease 0.45s, visibility 0s linear 2.05s;
+}
+
+.stage.started {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.6s ease 0.45s, visibility 0s linear 0.45s;
 }
 
 .sr-only {
@@ -371,5 +380,90 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .phrase-chip.flash {
     animation-duration: 1.6s;
+  }
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  transition: opacity 0.85s ease;
+}
+
+.intro.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.play-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 28px;
+  border: 0;
+  background: transparent;
+  color: var(--rose-soft);
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.play-circle {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 6px;
+  color: #ffd6e2;
+  background: radial-gradient(circle at 35% 30%, rgba(92, 14, 38, 0.85), rgba(24, 4, 12, 0.95));
+  border: 1.5px solid rgba(255, 143, 171, 0.65);
+  box-shadow:
+    0 0 38px rgba(255, 77, 109, 0.38),
+    0 0 90px rgba(255, 77, 109, 0.18),
+    inset 0 0 22px rgba(255, 77, 109, 0.25);
+  animation: playBreath 2.8s ease-in-out infinite;
+  transition: transform 0.25s ease;
+}
+
+.play-btn:active .play-circle {
+  transform: scale(0.93);
+}
+
+.play-btn:focus-visible {
+  outline: none;
+}
+
+.play-btn:focus-visible .play-circle {
+  outline: 2px solid #ffd6e2;
+  outline-offset: 6px;
+}
+
+.play-label {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: rgba(255, 205, 220, 0.85);
+  text-shadow: 0 0 18px rgba(255, 77, 109, 0.4);
+}
+
+@keyframes playBreath {
+  0%, 100% {
+    box-shadow: 0 0 34px rgba(255, 77, 109, 0.30), 0 0 80px rgba(255, 77, 109, 0.12), inset 0 0 20px rgba(255, 77, 109, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 54px rgba(255, 77, 109, 0.55), 0 0 120px rgba(255, 77, 109, 0.26), inset 0 0 28px rgba(255, 77, 109, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-circle {
+    animation: none;
   }
 }

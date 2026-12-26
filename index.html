@@ -3,21 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#070307">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="Роза из «Я люблю тебя» на языках мира — для Светы.">
-  <title>Я люблю тебя — для Светы</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2314060d'/%3E%3Cpath d='M32 50c-4-8-18-13-18-24 0-7 8-10 13-5l5 5 5-5c5-5 13-2 13 5 0 11-14 16-18 24z' fill='%23ff4d6d'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="poster.jpg">
-  <link rel="stylesheet" href="style.css">
+  <meta property="og:title" content="Для Светы">
+  <meta property="og:description" content="Нажми Play — и роза вырастет.">
+  <meta property="og:image" content="https://mwv97f4mbb-star.github.io/rose-for-sveta/poster.jpg">
+  <meta property="og:type" content="website">
+  <title>Для Светы</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23000000'/%3E%3Cpath d='M32 50c-4-8-18-13-18-24 0-7 8-10 13-5l5 5 5-5c5-5 13-2 13 5 0 11-14 16-18 24z' fill='%23ff4d6d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-  <video id="rose-video" class="rose-video" autoplay muted loop playsinline preload="auto" poster="poster.jpg" aria-hidden="true">
-    <source src="rose.mp4" type="video/mp4">
+  <video id="rose-video" class="rose-video" muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="rose.mp4?v=2" type="video/mp4">
   </video>
   <div class="vignette" aria-hidden="true"></div>
   <div id="rose-burst" class="rose-burst" aria-hidden="true"></div>
 
-  <main class="stage">
+  <main id="stage" class="stage">
     <h1 class="sr-only">Я люблю тебя — для Светы</h1>
 
     <div id="orbit" class="orbit" role="group" aria-label="Фразы «Я люблю тебя» на языках мира"></div>
@@ -43,9 +46,18 @@
     </div>
   </main>
 
+  <div id="intro" class="intro">
+    <button id="play-btn" class="play-btn" type="button" aria-label="Нажми Play — вырастить розу">
+      <span class="play-circle" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="38" height="38" focusable="false"><polygon points="8.5,5.5 19.5,12 8.5,18.5" fill="currentColor"/></svg>
+      </span>
+      <span class="play-label">Нажми Play</span>
+    </button>
+  </div>
+
   <noscript>
     <p class="noscript-msg">Для интерактивной ленты нужен включённый JavaScript.</p>
   </noscript>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>

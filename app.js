@@ -10,6 +10,9 @@
   const randomBtn = document.getElementById("random-btn");
   const burstEl = document.getElementById("rose-burst");
   const hintEl = document.getElementById("hint");
+  const introEl = document.getElementById("intro");
+  const playBtn = document.getElementById("play-btn");
+  const stageEl = document.getElementById("stage");
 
   const CARD_HOLD_MS = 4300; // 4.3 c на экране + 0.85 c растворения
   const RTL_RE = /[\u0591-\u08FF\uFB1D-\uFDFD]/;
@@ -30,22 +33,41 @@
   let cardTimer = 0;
   let burstTimer = 0;
   let lastRandomIdx = -1;
-  let poolCursor = 0;
   let nextAssignCursor = 0;
   let interacted = false;
+  let started = false;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function ensureVideoPlay() {
-    if (!video || !video.paused) return;
+    if (!started || !video || !video.paused) return;
     const p = video.play();
     if (p && typeof p.catch === "function") p.catch(() => {});
   }
 
-  video.addEventListener("loadedmetadata", ensureVideoPlay);
   document.addEventListener("pointerdown", ensureVideoPlay, { passive: true });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) ensureVideoPlay();
   });
+
+  function startExperience() {
+    if (started) return;
+    started = true;
+    introEl.classList.add("gone");
+    setTimeout(() => introEl.remove(), 950);
+    stageEl.classList.add("started");
+    try {
+      video.currentTime = 0;
+    } catch (e) {}
+    if (video.readyState === 0) {
+      video.addEventListener("loadedmetadata", () => {
+        video.currentTime = 0;
+        ensureVideoPlay();
+      }, { once: true });
+    }
+    ensureVideoPlay();
+  }
+
+  playBtn.addEventListener("click", startExperience);
 
   // Скриптовый RTL для dir="rtl" в карточке, чтобы знаки препинания вставали верно
   function applyDirection(el, text) {
@@ -283,7 +305,7 @@
 
   function tick(ts) {
     requestAnimationFrame(tick);
-    if (!ringVisible || !languages.length) {
+    if (!started || !ringVisible || !languages.length) {
       lastTs = ts;
       return;
     }

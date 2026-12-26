@@ -242,21 +242,21 @@ class RoseGeometry:
         recg = self.p_kind == 4
         self.base_col[recg] = np.array([66, 142, 94], dtype=np.float32) + rng.normal(0, 8, (recg.sum(), 1))
 
-        # --- Параметры распада ---
+        # --- Параметры распада (после роста и цветения) ---
         tr = np.zeros(n_glyphs)
         life = np.zeros(n_glyphs)
         pet = self.p_kind == 0
-        tr[pet] = 170 + 50 * self.p_rank[pet] + rng.uniform(0, 16, pet.sum())
-        life[pet] = rng.uniform(34, 54, pet.sum())
+        tr[pet] = 202 + 32 * self.p_rank[pet] + rng.uniform(0, 10, pet.sum())
+        life[pet] = rng.uniform(32, 48, pet.sum())
         sepg = self.p_kind == 1
-        tr[sepg] = rng.uniform(188, 236, sepg.sum())
-        life[sepg] = rng.uniform(32, 48, sepg.sum())
+        tr[sepg] = rng.uniform(214, 246, sepg.sum())
+        life[sepg] = rng.uniform(30, 44, sepg.sum())
         lg = self.p_kind == 2
-        tr[lg] = rng.uniform(202, 248, lg.sum())
-        life[lg] = rng.uniform(32, 48, lg.sum())
+        tr[lg] = rng.uniform(222, 256, lg.sum())
+        life[lg] = rng.uniform(30, 44, lg.sum())
         stg = (self.p_kind == 3) | (self.p_kind == 4)
-        tr[stg] = rng.uniform(214, 260, stg.sum())
-        life[stg] = rng.uniform(28, 44, stg.sum())
+        tr[stg] = rng.uniform(232, 262, stg.sum())
+        life[stg] = rng.uniform(26, 40, stg.sum())
         self.t_rel = tr
         self.life = life
         self.p_phase = rng.uniform(0, 2 * math.pi, n_glyphs)
@@ -272,16 +272,20 @@ class RoseGeometry:
         rem = total % parts
         return [base + (1 if i < rem else 0) for i in range(parts)]
 
-    def stem_center(self, s):
+    def stem_center(self, s, g=1.0):
         y0, y1 = -2.90, 0.98
-        cx = 0.15 * np.sin(2.0 * np.pi * s * 0.85 - 0.4) * s + 0.20 * s * s
-        cy = y0 + (y1 - y0) * s
-        cz = 0.10 * np.sin(2.0 * np.pi * s * 1.15 + 0.5) * s
+        cx = (0.15 * np.sin(2.0 * np.pi * s * 0.85 - 0.4) * s + 0.20 * s * s) * g
+        cy = y0 + (y1 - y0) * s * g
+        cz = 0.10 * np.sin(2.0 * np.pi * s * 1.15 + 0.5) * s * g
         return np.stack([cx, cy, cz], axis=-1)
 
     def compute_3d(self, frame, n_frames=N_FRAMES):
         phase = frame / n_frames
-        bloom = float(smoothstep(0.06, 0.55, phase))
+        # Таймлайн: 0) темнота -> 1) рост стебля с 0 -> 2) бутон и листья -> 3) цветение -> 4) распад
+        g_stem = float(smoothstep(0.025, 0.315, phase))   # рост стебля от земли к вершине
+        bud_s = float(smoothstep(0.12, 0.38, phase))      # рост бутона на верхушке
+        bud_alpha = float(smoothstep(0.0, 0.12, bud_s))
+        bloom = float(smoothstep(0.36, 0.625, phase))     # раскрытие бутона 0 -> 1
         b2 = bloom * bloom * (3 - 2 * bloom)
         wind_x = 0.09 * math.sin(2 * math.pi * phase)
         wind_z = 0.05 * math.sin(4 * math.pi * phase + 0.8)
@@ -289,32 +293,34 @@ class RoseGeometry:
         M = len(self.p_u)
         pos = np.zeros((M, 3), dtype=np.float64)
         nor = np.zeros((M, 3), dtype=np.float64)
+        grow_alpha = np.ones(M, dtype=np.float64)
         kind = self.p_kind
 
-        # --- Стебель ---
+        # --- Стебель (вытягивается с нуля из точки основания) ---
         stg = kind == 3
         if np.any(stg):
             s = self.p_aux[stg]
-            c = self.stem_center(s)
-            r = 0.034 + 0.024 * (1 - s) ** 1.4 + 0.006 * np.sin(np.pi * s)
+            c = self.stem_center(s, g_stem)
+            r = (0.034 + 0.024 * (1 - s) ** 1.4 + 0.006 * np.sin(np.pi * s)) * (0.35 + 0.65 * g_stem)
             pos[stg, 0] = c[:, 0] + r * self.p_u[stg]
             pos[stg, 1] = c[:, 1]
             pos[stg, 2] = c[:, 2] + r * self.p_v[stg]
             nor[stg, 0], nor[stg, 1], nor[stg, 2] = self.p_u[stg], 0.12, self.p_v[stg]
 
-        # --- Цветоложе ---
+        # --- Цветоложе (растёт вместе с бутоном на верхушке) ---
         rec = kind == 4
+        heart = self.stem_center(1.0, g_stem)
         if np.any(rec):
-            heart = self.stem_center(1.0)
             v = self.p_v[rec]
             prof = np.sin(np.pi * (0.12 + 0.72 * v))
             rr = 0.24 * prof
-            pos[rec, 0] = heart[0] + rr * self.p_u[rec]
-            pos[rec, 1] = heart[1] - 0.26 + 0.42 * v
-            pos[rec, 2] = heart[2] + rr * self.p_aux[rec]
+            pos[rec, 0] = heart[0] + bud_s * rr * self.p_u[rec]
+            pos[rec, 1] = heart[1] + bud_s * (-0.26 + 0.42 * v)
+            pos[rec, 2] = heart[2] + bud_s * rr * self.p_aux[rec]
             nor[rec, 0], nor[rec, 1], nor[rec, 2] = self.p_u[rec], 0.5, self.p_aux[rec]
+            grow_alpha[rec] = bud_alpha
 
-        # --- Листья ---
+        # --- Листья (распускаются по мере подъёма точки роста) ---
         lg = kind == 2
         if np.any(lg):
             v = self.p_v[lg]
@@ -322,19 +328,23 @@ class RoseGeometry:
             az = self.p_az[lg]
             llen = self.p_len[lg]
             lwid = self.p_wid[lg]
-            lift = self.p_theta_c[lg]
-            c = self.stem_center(self.p_aux[lg])
-            along = v * llen
-            rad = np.cos(lift) * along + 0.16 * llen * (v ** 1.6)
-            up = np.sin(lift) * along - 0.28 * llen * (v ** 2.0)
-            fold = -0.11 * np.abs(u) * lwid * np.sin(np.pi * v)
-            rx = c[:, 0] + (rad + 0.04) * np.sin(az) + (u * lwid) * np.cos(az)
+            s_att = self.p_aux[lg]
+            lt = np.clip((g_stem - s_att * 0.80) / 0.24, 0.0, 1.0)
+            leaf_s = lt * lt * (3 - 2 * lt)
+            lift = self.p_theta_c[lg] + (1 - leaf_s) * 0.55
+            c = self.stem_center(s_att, g_stem)
+            along = v * llen * leaf_s
+            rad = np.cos(lift) * along + 0.16 * (llen * leaf_s) * (v ** 1.6)
+            up = np.sin(lift) * along - 0.28 * (llen * leaf_s) * (v ** 2.0)
+            fold = -0.11 * np.abs(u) * lwid * leaf_s * np.sin(np.pi * v)
+            rx = c[:, 0] + (rad + 0.04 * leaf_s) * np.sin(az) + (u * lwid * leaf_s) * np.cos(az)
             ry = c[:, 1] + up + fold
-            rz = c[:, 2] + (rad + 0.04) * np.cos(az) - (u * lwid) * np.sin(az)
+            rz = c[:, 2] + (rad + 0.04 * leaf_s) * np.cos(az) - (u * lwid * leaf_s) * np.sin(az)
             pos[lg, 0], pos[lg, 1], pos[lg, 2] = rx, ry, rz
             nor[lg, 0] = 0.28 * u * np.cos(az)
             nor[lg, 1] = 1.0
             nor[lg, 2] = -0.28 * u * np.sin(az)
+            grow_alpha[lg] = smoothstep(0.0, 0.2, leaf_s)
 
         # --- Лепестки и чашелистики: дуговой профиль + цилиндрическая обёртка ---
         fg = (kind == 0) | (kind == 1)
@@ -372,10 +382,9 @@ class RoseGeometry:
             az_eff = az + across / np.maximum(Rc, 0.24)
             sae, cae = np.sin(az_eff), np.cos(az_eff)
 
-            heart = self.stem_center(1.0)
-            pos[fg, 0] = heart[0] + Rc * sae
-            pos[fg, 1] = heart[1] + Yc
-            pos[fg, 2] = heart[2] + Rc * cae
+            pos[fg, 0] = heart[0] + Rc * sae * bud_s
+            pos[fg, 1] = heart[1] + Yc * bud_s
+            pos[fg, 2] = heart[2] + Rc * cae * bud_s
 
             # Нормаль к дуге лепестка (вогнутая сторона)
             ca_s = np.cos(al_s)
@@ -383,6 +392,7 @@ class RoseGeometry:
             ny = np.sin(al_s)
             nz = -ca_s * cae - 0.22 * u * sae
             nor[fg, 0], nor[fg, 1], nor[fg, 2] = nx, ny, nz
+            grow_alpha[fg] = bud_alpha
 
         # --- Глобальное покачивание от ветра ---
         hnorm = np.clip((pos[:, 1] + 2.90) / 4.0, 0, 1.5)
@@ -393,7 +403,7 @@ class RoseGeometry:
         # --- Распад ---
         age = np.maximum(0.0, frame - self.t_rel)
         active = age > 0
-        alpha = self.p_base_vis.copy()
+        alpha = self.p_base_vis * grow_alpha
         if np.any(active):
             a = age[active]
             life = self.life[active]
@@ -595,20 +605,30 @@ def get_ffmpeg_exe():
         return "ffmpeg"
 
 
-def run_render(width, height, n_frames, n_glyphs, out_path, crf=23, bitrate=None, save_dir=None, still_frames=(), fps=FPS):
+def encode_from_master(master, out_path, crf):
+    cmd = [
+        get_ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error",
+        "-i", master, "-c:v", "libx264", "-preset", "slow", "-crf", f"{crf:.2f}",
+        "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1",
+        "-movflags", "+faststart", "-an", out_path,
+    ]
+    subprocess.run(cmd, check=True)
+
+
+def run_render(width, height, n_frames, n_glyphs, out_path, crf=19.0, fit_size=True, save_dir=None, fps=FPS):
     phrases_data = json.load(open(os.path.join(ROOT, "languages.json"), encoding="utf-8"))
     phrases = [d["phrase"] for d in phrases_data]
     geom = RoseGeometry(phrases, n_glyphs=n_glyphs)
     ren = GlyphRenderer(width, height, geom.p_chars, phrases)
 
-    rate_args = ["-b:v", bitrate] if bitrate else ["-crf", str(crf)]
+    # Почти без потерь мастер-файл: итоговое кодирование и подбор размера идут из него
+    master_path = out_path + ".master.mp4"
     cmd = [
         get_ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}",
         "-r", str(fps), "-i", "-",
-        "-c:v", "libx264", "-preset", "slow", *rate_args,
-        "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1",
-        "-movflags", "+faststart", "-an", out_path,
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "8",
+        "-pix_fmt", "yuv420p", "-an", master_path,
     ]
     if save_dir:
         os.makedirs(save_dir, exist_ok=True)
@@ -621,8 +641,6 @@ def run_render(width, height, n_frames, n_glyphs, out_path, crf=23, bitrate=None
         proc.stdin.write(im.tobytes())
         if save_dir:
             im.save(os.path.join(save_dir, f"frame_{f:04d}.png"), optimize=False)
-        if f in still_frames and save_dir:
-            im.save(os.path.join(save_dir, f"still_{f:04d}_{width}x{height}.png"))
         if f % 20 == 0 or f == n_frames - 1:
             dt = time.time() - t0
             print(f"  кадр {f + 1}/{n_frames}  ({dt:.1f} c, {dt / (f + 1):.3f} c/кадр)", flush=True)
@@ -630,16 +648,32 @@ def run_render(width, height, n_frames, n_glyphs, out_path, crf=23, bitrate=None
     rc = proc.wait()
     if rc != 0:
         raise RuntimeError(f"ffmpeg завершился с кодом {rc}")
+
+    # Подбор CRF под размер 10–15 МБ (окно 10.8–13.4 МБ укладывается в обе шкалы)
+    lo_c, hi_c, cval = 8.0, 36.0, float(crf)
+    for _ in range(7):
+        encode_from_master(master_path, out_path, cval)
+        b = os.path.getsize(out_path)
+        print(f"  проба CRF {cval:.2f}: {b / 1e6:.2f} МБ ({b / 1048576:.2f} МиБ)", flush=True)
+        if not fit_size or (10_800_000 <= b <= 13_400_000):
+            break
+        if b > 13_400_000:
+            lo_c = max(lo_c, cval)
+        else:
+            hi_c = min(hi_c, cval)
+        cval = (lo_c + hi_c) / 2.0
+
+    if os.path.exists(master_path):
+        os.remove(master_path)
     sz_mb = os.path.getsize(out_path) / (1024 * 1024)
-    print(f"Готово: {out_path} — {sz_mb:.2f} МБ, {time.time() - t0:.1f} c")
+    print(f"Готово: {out_path} — {sz_mb:.2f} МиБ, {time.time() - t0:.1f} c")
     return sz_mb
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true", help="Обязательный тестовый прогон 480x270 x 30 кадров")
-    ap.add_argument("--crf", type=int, default=23)
-    ap.add_argument("--bitrate", default="6.4M", help="Целевой битрейт видео (для размера 10-15 МБ); пустая строка — режим CRF")
+    ap.add_argument("--crf", type=float, default=19.0)
     ap.add_argument("--glyphs", type=int, default=N_GLYPHS)
     ap.add_argument("--out", default=os.path.join(ROOT, "rose.mp4"))
     ap.add_argument("--width", type=int, default=1920)
@@ -651,7 +685,7 @@ def main():
         tdir = os.path.join(ROOT, "test_out")
         os.makedirs(tdir, exist_ok=True)
         # 1) Обязательный тестовый прогон: 480x270 x 30 кадров по всей дуге
-        run_render(480, 270, 30, args.glyphs, os.path.join(tdir, "test_480x270.mp4"), crf=22, save_dir=os.path.join(tdir, "frames"))
+        run_render(480, 270, 30, args.glyphs, os.path.join(tdir, "test_480x270.mp4"), crf=22, fit_size=False, save_dir=os.path.join(tdir, "frames"))
         # Контактный лист 5x6 из 30 кадров
         sheet = Image.new("RGB", (480 * 5 // 2, 270 * 6 // 2), (0, 0, 0))
         for k in range(30):
@@ -664,15 +698,15 @@ def main():
         phrases = [d["phrase"] for d in phrases_data]
         geom = RoseGeometry(phrases, n_glyphs=args.glyphs)
         ren = GlyphRenderer(1920, 1080, geom.p_chars, phrases)
-        for sf in (40, 105, 165, 220):
+        for sf in (40, 85, 135, 196, 248):
             im = ren.render_frame(geom, sf, N_FRAMES, global_alpha_scale=frame_visibility(sf, N_FRAMES))
             im.save(os.path.join(tdir, f"still_{sf:04d}_1920x1080.png"))
             print(f"Сохранён стилл фазы f={sf}")
-        Image.open(os.path.join(tdir, "still_0165_1920x1080.png")).save(
+        Image.open(os.path.join(tdir, "still_0196_1920x1080.png")).save(
             os.path.join(ROOT, "poster.jpg"), quality=90, optimize=True)
         print("Сохранён poster.jpg")
     else:
-        run_render(args.width, args.height, args.frames, args.glyphs, args.out, crf=args.crf, bitrate=args.bitrate or None)
+        run_render(args.width, args.height, args.frames, args.glyphs, args.out, crf=args.crf, fit_size=True)
 
 
 if __name__ == "__main__":

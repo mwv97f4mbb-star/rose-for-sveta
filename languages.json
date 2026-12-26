@@ -1,0 +1,506 @@
+[
+  {
+    "phrase": "я тебя люблю",
+    "name_ru": "русский",
+    "name_native": "Русский",
+    "iso": "ru"
+  },
+  {
+    "phrase": "я тебе кохаю",
+    "name_ru": "украинский",
+    "name_native": "Українська",
+    "iso": "uk"
+  },
+  {
+    "phrase": "я цябе кахаю",
+    "name_ru": "белорусский",
+    "name_native": "Беларуская",
+    "iso": "be"
+  },
+  {
+    "phrase": "kocham cię",
+    "name_ru": "польский",
+    "name_native": "Polski",
+    "iso": "pl"
+  },
+  {
+    "phrase": "обичам те",
+    "name_ru": "болгарский",
+    "name_native": "Български",
+    "iso": "bg"
+  },
+  {
+    "phrase": "волим те",
+    "name_ru": "сербохорватский",
+    "name_native": "srpskohrvatski",
+    "iso": "sh"
+  },
+  {
+    "phrase": "те сакам",
+    "name_ru": "македонский",
+    "name_native": "Македонски",
+    "iso": "mk"
+  },
+  {
+    "phrase": "ljubim te",
+    "name_ru": "словенский",
+    "name_native": "Slovenščina",
+    "iso": "sl"
+  },
+  {
+    "phrase": "miluji tě",
+    "name_ru": "чешский",
+    "name_native": "Čeština",
+    "iso": "cs"
+  },
+  {
+    "phrase": "ľúbim ťa",
+    "name_ru": "словацкий",
+    "name_native": "Slovenčina",
+    "iso": "sk"
+  },
+  {
+    "phrase": "szeretlek",
+    "name_ru": "венгерский",
+    "name_native": "Magyar",
+    "iso": "hu"
+  },
+  {
+    "phrase": "te iubesc",
+    "name_ru": "румынский",
+    "name_native": "Română",
+    "iso": "ro"
+  },
+  {
+    "phrase": "I love you",
+    "name_ru": "английский",
+    "name_native": "English",
+    "iso": "en"
+  },
+  {
+    "phrase": "ich liebe dich",
+    "name_ru": "немецкий",
+    "name_native": "Deutsch",
+    "iso": "de"
+  },
+  {
+    "phrase": "ik hou van je",
+    "name_ru": "нидерландский",
+    "name_native": "Nederlands",
+    "iso": "nl"
+  },
+  {
+    "phrase": "ek het jou lief",
+    "name_ru": "африкаанс",
+    "name_native": "Afrikaans",
+    "iso": "af"
+  },
+  {
+    "phrase": "je t'aime",
+    "name_ru": "французский",
+    "name_native": "Français",
+    "iso": "fr"
+  },
+  {
+    "phrase": "te amo",
+    "name_ru": "испанский",
+    "name_native": "Español",
+    "iso": "es"
+  },
+  {
+    "phrase": "ti amo",
+    "name_ru": "итальянский",
+    "name_native": "Italiano",
+    "iso": "it"
+  },
+  {
+    "phrase": "amo-te",
+    "name_ru": "португальский",
+    "name_native": "Português",
+    "iso": "pt"
+  },
+  {
+    "phrase": "t'estimo",
+    "name_ru": "каталанский",
+    "name_native": "Català",
+    "iso": "ca"
+  },
+  {
+    "phrase": "quérote",
+    "name_ru": "галисийский",
+    "name_native": "Galego",
+    "iso": "gl"
+  },
+  {
+    "phrase": "jeg elsker deg",
+    "name_ru": "норвежский",
+    "name_native": "Norsk",
+    "iso": "no"
+  },
+  {
+    "phrase": "jag älskar dig",
+    "name_ru": "шведский",
+    "name_native": "Svenska",
+    "iso": "sv"
+  },
+  {
+    "phrase": "jeg elsker dig",
+    "name_ru": "датский",
+    "name_native": "Dansk",
+    "iso": "da"
+  },
+  {
+    "phrase": "ég elska þig",
+    "name_ru": "исландский",
+    "name_native": "Íslenska",
+    "iso": "is"
+  },
+  {
+    "phrase": "eg elski teg",
+    "name_ru": "фарерский",
+    "name_native": "Føroyskt",
+    "iso": "fo"
+  },
+  {
+    "phrase": "minä rakastan sinua",
+    "name_ru": "финский",
+    "name_native": "Suomi",
+    "iso": "fi"
+  },
+  {
+    "phrase": "ma armastan sind",
+    "name_ru": "эстонский",
+    "name_native": "Eesti keel",
+    "iso": "et"
+  },
+  {
+    "phrase": "es mīlu tevi",
+    "name_ru": "латвийский",
+    "name_native": "Latviešu valoda",
+    "iso": "lv"
+  },
+  {
+    "phrase": "aš tave myliu",
+    "name_ru": "литовский",
+    "name_native": "Lietuvių kalba",
+    "iso": "lt"
+  },
+  {
+    "phrase": "tá grá agam duit",
+    "name_ru": "ирландский",
+    "name_native": "Gaeilge",
+    "iso": "ga"
+  },
+  {
+    "phrase": "tha gaol agam ort",
+    "name_ru": "шотландский (гэльский)",
+    "name_native": "Gàidhlig",
+    "iso": "gd"
+  },
+  {
+    "phrase": "rydw i'n dy garu di",
+    "name_ru": "валлийский",
+    "name_native": "Cymraeg",
+    "iso": "cy"
+  },
+  {
+    "phrase": "da garan",
+    "name_ru": "бретонский",
+    "name_native": "Brezhoneg",
+    "iso": "br"
+  },
+  {
+    "phrase": "my a'th kar",
+    "name_ru": "корнский",
+    "name_native": "Kernewek",
+    "iso": "kw"
+  },
+  {
+    "phrase": "σε αγαπώ",
+    "name_ru": "греческий",
+    "name_native": "Ελληνικά",
+    "iso": "el"
+  },
+  {
+    "phrase": "të dua",
+    "name_ru": "албанский",
+    "name_native": "Shqip",
+    "iso": "sq"
+  },
+  {
+    "phrase": "seni seviyorum",
+    "name_ru": "турецкий",
+    "name_native": "Türkçe",
+    "iso": "tr"
+  },
+  {
+    "phrase": "səni sevirəm",
+    "name_ru": "азербайджанский",
+    "name_native": "Azərbaycanca",
+    "iso": "az"
+  },
+  {
+    "phrase": "men seni söýýärin",
+    "name_ru": "туркменский",
+    "name_native": "Türkmençe",
+    "iso": "tk"
+  },
+  {
+    "phrase": "men seni sevaman",
+    "name_ru": "узбекский",
+    "name_native": "Oʻzbekcha",
+    "iso": "uz"
+  },
+  {
+    "phrase": "мен сені сүйемін",
+    "name_ru": "казахский",
+    "name_native": "Қазақша",
+    "iso": "kk"
+  },
+  {
+    "phrase": "мин сине яратам",
+    "name_ru": "татарский",
+    "name_native": "Татарча",
+    "iso": "tt"
+  },
+  {
+    "phrase": "эпӗ сана юрататӑп",
+    "name_ru": "чувашский",
+    "name_native": "Чӑвашла",
+    "iso": "cv"
+  },
+  {
+    "phrase": "би чамд хайртай",
+    "name_ru": "монгольский",
+    "name_native": "Монгол хэл",
+    "iso": "mn"
+  },
+  {
+    "phrase": "maite zaitut",
+    "name_ru": "баскский",
+    "name_native": "Euskara",
+    "iso": "eu"
+  },
+  {
+    "phrase": "მე შენ მიყვარხარ",
+    "name_ru": "грузинский",
+    "name_native": "ქართული",
+    "iso": "ka"
+  },
+  {
+    "phrase": "ես քեզ սիրում եմ",
+    "name_ru": "армянский",
+    "name_native": "Հայերեն",
+    "iso": "hy"
+  },
+  {
+    "phrase": "أحبك",
+    "name_ru": "арабский",
+    "name_native": "العربية",
+    "iso": "ar"
+  },
+  {
+    "phrase": "אֲנִי אוֹהֵב אוֹתָךְ",
+    "name_ru": "иврит",
+    "name_native": "עברית",
+    "iso": "he"
+  },
+  {
+    "phrase": "دوسْتَت دارَم",
+    "name_ru": "персидский",
+    "name_native": "فارسی",
+    "iso": "fa"
+  },
+  {
+    "phrase": "मैं तुमसे प्यार करता हूँ",
+    "name_ru": "хинди",
+    "name_native": "हिन्दी",
+    "iso": "hi"
+  },
+  {
+    "phrase": "আমি তোমাকে ভালোবাসি",
+    "name_ru": "бенгальский",
+    "name_native": "বাংলা",
+    "iso": "bn"
+  },
+  {
+    "phrase": "நான் உன்னைக் காதலிக்கிறேன்",
+    "name_ru": "тамильский",
+    "name_native": "தமிழ்",
+    "iso": "ta"
+  },
+  {
+    "phrase": "నేను నిన్ను ప్రేమిస్తున్నాను",
+    "name_ru": "телугу",
+    "name_native": "తెలుగు",
+    "iso": "te"
+  },
+  {
+    "phrase": "હું તને પ્રેમ કરું છું",
+    "name_ru": "гуджарати",
+    "name_native": "ગુજરાતી",
+    "iso": "gu"
+  },
+  {
+    "phrase": "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+    "name_ru": "панджаби",
+    "name_native": "ਪੰਜਾਬੀ",
+    "iso": "pa"
+  },
+  {
+    "phrase": "म तिमीलाई माया गर्छु",
+    "name_ru": "непали",
+    "name_native": "नेपाली",
+    "iso": "ne"
+  },
+  {
+    "phrase": "مُجھے تُم سے پْیار ہَے",
+    "name_ru": "урду",
+    "name_native": "اردو",
+    "iso": "ur"
+  },
+  {
+    "phrase": "ผมรักคุณ",
+    "name_ru": "тайский",
+    "name_native": "ไทย",
+    "iso": "th"
+  },
+  {
+    "phrase": "ຂ້ອຍຮັກເຈົ້າ",
+    "name_ru": "лаосский",
+    "name_native": "ພາສາລາວ",
+    "iso": "lo"
+  },
+  {
+    "phrase": "បងស្រឡាញ់អូន",
+    "name_ru": "кхмерский",
+    "name_native": "ភាសាខ្មែរ",
+    "iso": "km"
+  },
+  {
+    "phrase": "ခင်ဗျားချစ်တယ်",
+    "name_ru": "бирманский",
+    "name_native": "မြန်မာဘာသာ",
+    "iso": "my"
+  },
+  {
+    "phrase": "anh yêu em",
+    "name_ru": "вьетнамский",
+    "name_native": "Tiếng Việt",
+    "iso": "vi"
+  },
+  {
+    "phrase": "aku cinta kamu",
+    "name_ru": "индонезийский",
+    "name_native": "Bahasa Indonesia",
+    "iso": "id"
+  },
+  {
+    "phrase": "saya cinta kamu",
+    "name_ru": "малайский",
+    "name_native": "Bahasa Melayu",
+    "iso": "ms"
+  },
+  {
+    "phrase": "mahal kita",
+    "name_ru": "тагальский",
+    "name_native": "Tagalog",
+    "iso": "tl"
+  },
+  {
+    "phrase": "nahigugma ko nimo",
+    "name_ru": "себуанский",
+    "name_native": "Cebuano",
+    "iso": "ceb"
+  },
+  {
+    "phrase": "tiako ianao",
+    "name_ru": "малагасийский",
+    "name_native": "Malagasy",
+    "iso": "mg"
+  },
+  {
+    "phrase": "我爱你",
+    "name_ru": "китайский",
+    "name_native": "中文",
+    "iso": "zh"
+  },
+  {
+    "phrase": "愛してる",
+    "name_ru": "японский",
+    "name_native": "日本語",
+    "iso": "ja"
+  },
+  {
+    "phrase": "사랑해",
+    "name_ru": "корейский",
+    "name_native": "한국어",
+    "iso": "ko"
+  },
+  {
+    "phrase": "nakupenda",
+    "name_ru": "суахили",
+    "name_native": "Kiswahili",
+    "iso": "sw"
+  },
+  {
+    "phrase": "ngiyakuthanda",
+    "name_ru": "зулу",
+    "name_native": "isiZulu",
+    "iso": "zu"
+  },
+  {
+    "phrase": "ndiyakuthanda",
+    "name_ru": "коса",
+    "name_native": "isiXhosa",
+    "iso": "xh"
+  },
+  {
+    "phrase": "ke a go rata",
+    "name_ru": "сото",
+    "name_native": "Sesotho",
+    "iso": "st"
+  },
+  {
+    "phrase": "አፈቅርሻለሁ",
+    "name_ru": "амхарский",
+    "name_native": "አማርኛ",
+    "iso": "am"
+  },
+  {
+    "phrase": "munayki",
+    "name_ru": "кечуа",
+    "name_native": "Runa Simi",
+    "iso": "qu"
+  },
+  {
+    "phrase": "rohayhu",
+    "name_ru": "гуарани",
+    "name_native": "Avañeʼẽ",
+    "iso": "gn"
+  },
+  {
+    "phrase": "aloha wau iāʻoe",
+    "name_ru": "гавайский",
+    "name_native": "ʻŌlelo Hawaiʻi",
+    "iso": "haw"
+  },
+  {
+    "phrase": "ʻou te alofa iate ʻoe",
+    "name_ru": "самоанский",
+    "name_native": "Gagana Sāmoa",
+    "iso": "sm"
+  },
+  {
+    "phrase": "mi amas vin",
+    "name_ru": "эсперанто",
+    "name_native": "Esperanto",
+    "iso": "eo"
+  },
+  {
+    "phrase": "tē amō",
+    "name_ru": "латынь",
+    "name_native": "Latina",
+    "iso": "la"
+  }
+]
